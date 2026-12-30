@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Weather Explorer</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="map" aria-label="Interactive World Map"></div>
+
+  <!-- Top Controls Overlay -->
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">🌍</span>
+      <div>
+        <h1>Weather Explorer</h1>
+        <p class="subtitle">Click anywhere on the globe or search a city</p>
+      </div>
+    </div>
+
+    <div class="search-controls">
+      <div class="search-box">
+        <input
+          type="text"
+          id="cityInput"
+          placeholder="Search city (e.g., Tokyo, Kolkata)..."
+          autocomplete="off"
+          aria-label="City name"
+        />
+        <button id="searchBtn" class="btn primary" title="Search city">Search</button>
+        <button id="locationBtn" class="btn icon-btn" title="Use my location" aria-label="Use my location">📍</button>
+        <button id="surpriseBtn" class="btn accent" title="Teleport to a random city">🎲 Surprise Me</button>
+      </div>
+      <div id="recentSearches" class="recent-chips" aria-label="Recent searches"></div>
+    </div>
+
+    <div class="utility-controls">
+      <div class="badge" id="scoreBadge" title="Unique places discovered">
+        🧭 Discovered: <strong id="scoreCount">0</strong>
+      </div>
+      <button id="unitToggle" class="btn icon-btn" title="Switch between Celsius and Fahrenheit">°C</button>
+      <button id="themeToggle" class="btn icon-btn" title="Toggle light/dark mode" aria-label="Toggle theme">☀️</button>
+    </div>
+  </header>
+
+  <!-- Floating Weather HUD Panel -->
+  <aside id="weatherPanel" class="weather-panel">
+    <div id="statusMsg" class="status-msg">Click any point on the map or search a city to begin exploring.</div>
+
+    <div id="weatherContent" class="weather-content hidden">
+      <div class="hero-row">
+        <div>
+          <h2 id="cityName">—</h2>
+          <p id="conditionDesc" class="condition-desc">—</p>
+        </div>
+        <img id="weatherIcon" class="weather-icon" alt="Weather icon" src="" />
+      </div>
+
+      <div class="temp-row">
+        <span id="tempValue" class="temp-main">--°</span>
+        <span id="feelsLike" class="feels-like">Feels like --°</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-tile">
+          <span class="stat-label">Humidity</span>
+          <span id="humidity" class="stat-value">--%</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Wind</span>
+          <span id="wind" class="stat-value">-- m/s</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Pressure</span>
+          <span id="pressure" class="stat-value">-- hPa</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Coordinates</span>
+          <span id="coords" class="stat-value">--</span>
+        </div>
+      </div>
+
+      <div class="forecast-section">
+        <h3>5-Day Forecast</h3>
+        <div id="forecast" class="forecast-strip"></div>
+      </div>
+    </div>
+  </aside>
+
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"
+    crossorigin=""
+  ></script>
+  <script src="script.js"></script>
+</body>
+</html>

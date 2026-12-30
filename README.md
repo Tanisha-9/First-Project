@@ -24,4 +24,4 @@ flowchart LR
 
 | Dark Mode Explorer | Light Mode & Search |
 | --- | --- |
-| ![Dark Mode Explorer](./assets/dark-mode.png) | ![Light Mode & Search](./assets/light-mode.png) |
+| ![Dark Mode Explorer](./assets/dark_mode.png) | ![Light Mode & Search](./assets/light_mode.png) |

@@ -2,6 +2,8 @@
 
 An interactive weather app combining a **click-to-explore world map** (powered by Leaflet) with a **classic city search console**, dark/light map theming, and a **Vercel Serverless Function** proxy that keeps the OpenWeatherMap API key off the client.
 
+Try it at: https://first-project-osu4fr0mw-tanisha-9.vercel.app/
+
 ## Architecture
 
 ```mermaid
@@ -18,17 +20,8 @@ flowchart LR
 - **°C / °F Unit Toggle:** Instant client-side temperature conversion without extra API calls.
 - **Secure API Handling:** All upstream requests go through `/api/weather` using server-side environment variables.
 
-## Environment Variables
-Set this in **Vercel → Project Settings → Environment Variables** (and in `.env.local` for local development):
+## Preview
 
-```env
-OPENWEATHER_API_KEY=your_new_rotated_key_here
-```
-
-## Local Setup
-1. Install the Vercel CLI: `npm i -g vercel`
-2. Create `.env.local` with your `OPENWEATHER_API_KEY`
-3. Run: `vercel dev`
-
-## Deployment
-Push to GitHub and import the repository in Vercel. Add `OPENWEATHER_API_KEY` under Environment Variables, then deploy.
+| Dark Mode Explorer | Light Mode & Search |
+| --- | --- |
+| ![Dark Mode Explorer](./assets/dark-mode.png) | ![Light Mode & Search](./assets/light-mode.png) |
